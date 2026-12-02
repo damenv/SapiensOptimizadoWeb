@@ -5,8 +5,8 @@
   var WHATSAPP = '50234981148';
   var FIN_PREVENTA = new Date('2026-12-05T00:00:00-06:00'); // la preventa vale hasta el viernes 4 de dic
   var PRECIOS = {
-    preventa: { individual: 'Q325', pareja: 'Q600' },
-    general: { individual: 'Q395', pareja: 'Q730' }
+    preventa: { individual: 'Q225', pareja: 'Q410' },
+    general: { individual: 'Q275', pareja: 'Q505' }
   };
 
   var esPreventa = new Date() < FIN_PREVENTA;
@@ -19,11 +19,11 @@
   setText('op-individual', 'Individual · ' + precios.individual);
   setText('op-pareja', 'En pareja · ' + precios.pareja);
   if (!esPreventa) {
-    setText('nota', 'Q395 por persona · Solo 20 cupos');
+    setText('nota', 'Q275 por persona · Solo 20 cupos');
     setText('etiqueta', 'Precio por persona');
-    setText('monto', 'Q395');
-    setText('detalle', 'En pareja: Q730 por las 2 personas.');
-    setText('cierre', 'Q395 por persona · Q730 en pareja.');
+    setText('monto', 'Q275');
+    setText('detalle', 'En pareja: Q505 por las 2 personas.');
+    setText('cierre', 'Q275 por persona · Q505 en pareja.');
   }
 
   // ---- Año del footer ----
