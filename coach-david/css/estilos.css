@@ -273,6 +273,23 @@ em{font-style:normal;color:var(--text-accent)}
 .mt-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,96px);align-items:start}
 .mt-h2s{font-size:clamp(28px,3.2vw,44px)}
 .mt-endcta h2{font-size:var(--size-h2)}
+.mt-plans{display:grid;gap:var(--grid-gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:8px}
+.mt-plan{position:relative;background:var(--surface-card);border:1px solid var(--border-hairline);border-radius:var(--radius-card);padding:var(--card-pad);display:flex;flex-direction:column;gap:12px}
+.mt-plan--featured{border-color:var(--border-accent);box-shadow:0 0 0 1px var(--border-accent)}
+.mt-plan__badge{position:absolute;top:-12px;left:var(--card-pad);background:var(--action-bg);color:var(--action-fg);font-family:var(--font-display);font-weight:var(--weight-display);font-size:var(--size-micro);letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius-pill)}
+.mt-plan__name{font-family:var(--font-display);font-weight:var(--weight-display);text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--text-muted)}
+.mt-plan__price{font-family:var(--font-display);font-weight:var(--weight-display);text-transform:uppercase;font-size:40px;line-height:1}
+.mt-plan__price small{font-size:14px;letter-spacing:.1em;color:var(--text-muted)}
+.mt-plan__save{font-size:var(--size-label);font-weight:var(--weight-semibold);color:var(--text-accent)}
+.mt-plan p{color:var(--text-muted);font-size:var(--size-body);line-height:var(--leading-body)}
+.mt-faq{margin-top:var(--space-10);display:grid;gap:var(--grid-gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.mt-faq h3{font-size:clamp(20px,2vw,26px);margin-bottom:10px}
+.mt-faq p{color:var(--text-muted);font-size:var(--size-body);line-height:var(--leading-body);max-width:var(--measure)}
+.mt-feature{margin-top:var(--grid-gap);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mt-feature .mt-dash li{font-size:var(--size-body)}
+.mt-btnrow{display:flex;flex-wrap:wrap;gap:12px}
+.mt-btnrow .btn{margin-top:0}
+@media (max-width:860px){.mt-feature{grid-template-columns:1fr}}
 @media (max-width:860px){
 .mt-hero{grid-template-columns:1fr}
 .mt-hero__photo{min-height:70vh;order:-1}
