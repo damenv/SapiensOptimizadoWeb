@@ -1,0 +1,42 @@
+/* Hub Blindaje BJJ: reproduce los videos dentro de la página y salta al minuto de cada ejercicio. */
+(function () {
+  var players = {};
+
+  function embed(player, start) {
+    var id = player.getAttribute('data-video');
+    var src = 'https://www.youtube-nocookie.com/embed/' + id +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1' + (start ? '&start=' + start : '');
+    var iframe = player.querySelector('iframe');
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.title = player.querySelector('.player__caption').textContent.trim();
+      var poster = player.querySelector('.player__poster');
+      if (poster) poster.remove();
+      player.appendChild(iframe);
+    }
+    iframe.src = src;
+  }
+
+  document.querySelectorAll('.js-player').forEach(function (player) {
+    var id = player.getAttribute('data-video');
+    players[id] = player;
+    var poster = player.querySelector('.player__poster');
+    poster.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/hqdefault.jpg")';
+    poster.addEventListener('click', function (e) {
+      e.preventDefault();
+      embed(player, 0);
+    });
+  });
+
+  document.querySelectorAll('.js-seek').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var player = players[link.getAttribute('data-video')];
+      if (!player) return; // sin reproductor: el link abre YouTube en ese minuto
+      e.preventDefault();
+      embed(player, parseInt(link.getAttribute('data-t'), 10) || 0);
+      player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+})();
