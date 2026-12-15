@@ -153,3 +153,28 @@ a{color:var(--green);text-decoration:none}
 .footer__ig{font-size:16px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Pesas · Core */
+.mode{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.mode--accent{border-color:var(--line-accent);background:radial-gradient(360px 200px at 90% 0%,rgba(107,193,154,.12),transparent 70%),var(--card)}
+.mode__label{font-family:var(--display);font-weight:800;letter-spacing:.2em;font-size:13px;color:var(--green);text-transform:uppercase}
+.mode__when{color:var(--ink-dim)}
+.mode__dose{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,44px);line-height:1;text-transform:uppercase}
+.mode__dose span{display:block;margin-top:6px;font-size:14px;letter-spacing:.14em;color:var(--ink-dim)}
+.mode__rir{padding-top:12px;border-top:1px solid var(--line);font-size:16px}
+.mode__rir strong{color:var(--green);font-weight:600}
+.core-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;align-items:start}
+.core-day{display:flex;flex-direction:column;gap:20px;padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--bg)}
+.core-day__title{font-size:32px;line-height:1}
+.core-day__title span{color:var(--green)}
+.core-group{display:flex;flex-direction:column;gap:10px}
+.core-group + .core-group{padding-top:18px;border-top:1px solid var(--line)}
+.core-group__title{font-size:14px;letter-spacing:.24em;color:var(--green)}
+.core-list{display:flex;flex-direction:column;gap:10px}
+.core-ex{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.core-ex__row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.core-ex .ex__name{flex:1 1 180px}
+.core-ex .dash{font-size:15px;color:var(--ink-dim)}
+.core-ex__video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--black)}
+.core-ex__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.soon-card{min-height:0}

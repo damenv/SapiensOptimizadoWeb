@@ -40,3 +40,27 @@
     });
   });
 })();
+
+/* Pesas · Core: muestra el video de cada ejercicio dentro de su tarjeta. */
+(function () {
+  document.querySelectorAll('.js-toggle-video').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      var box = btn.closest('.core-ex').querySelector('.core-ex__video');
+      if (!box) return;
+      e.preventDefault();
+      var open = box.hidden;
+      if (open && !box.querySelector('iframe')) {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-video') + '?autoplay=1&rel=0&playsinline=1';
+        f.title = btn.closest('.core-ex').querySelector('.ex__name').textContent.trim();
+        f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+        f.setAttribute('allowfullscreen', '');
+        box.appendChild(f);
+      }
+      if (!open) { var fr = box.querySelector('iframe'); if (fr) fr.remove(); }
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '✕ Cerrar video' : '▶ Ver video';
+    });
+  });
+})();
