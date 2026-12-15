@@ -178,3 +178,11 @@ a{color:var(--green);text-decoration:none}
 .core-ex__video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--black)}
 .core-ex__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .soon-card{min-height:0}
+
+/* Pesas · Core: pestañas por día */
+.js-day-panels.is-tabs{grid-template-columns:minmax(0,1fr);max-width:760px}
+.day-tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.day-tab[aria-selected="true"]:hover{color:var(--bg)}
+[hidden]{display:none!important}
+.day-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;gap:8px}
+.day-tabs .pill{justify-content:center;padding:10px 8px;white-space:nowrap}

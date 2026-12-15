@@ -64,3 +64,53 @@
     });
   });
 })();
+
+/* Pesas · Core: muestra solo los ejercicios del día elegido. */
+(function () {
+  var wrap = document.querySelector('.js-day-panels');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.day-tab'));
+  if (!wrap || !tabs.length) return;
+  wrap.classList.add('is-tabs');
+
+  function closeVideos(panel) {
+    panel.querySelectorAll('.core-ex__video').forEach(function (box) {
+      var f = box.querySelector('iframe'); if (f) f.remove();
+      box.hidden = true;
+    });
+    panel.querySelectorAll('.js-toggle-video').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false'); b.textContent = '▶ Ver video';
+    });
+  }
+
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (!on) closeVideos(panel);
+      panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function (e) {
+      e.preventDefault();
+      select(tab);
+      if (history.replaceState) history.replaceState(null, '', tab.getAttribute('href'));
+    });
+    tab.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      select(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+
+  function fromHash() {
+    return tabs.filter(function (t) { return t.getAttribute('href') === location.hash; })[0];
+  }
+  select(fromHash() || tabs[0]);
+  window.addEventListener('hashchange', function () { var t = fromHash(); if (t) select(t); });
+})();

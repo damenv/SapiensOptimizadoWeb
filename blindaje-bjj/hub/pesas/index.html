@@ -63,11 +63,11 @@
   <div class="wrap stack-lg">
     <div class="stack">
       <h2 class="h2">Los 4 días</h2>
-      <p class="muted measure">Haz un día distinto en cada entrenamiento, en orden. Si no tienes tiempo antes de entrenar, haz todos los días juntos en una sesión, o un solo ejercicio por día siguiendo el orden.</p>
-      <nav class="pills" aria-label="Ir a un día"><a class="pill" href="#dia-1">Día 1</a><a class="pill" href="#dia-2">Día 2</a><a class="pill" href="#dia-3">Día 3</a><a class="pill" href="#dia-4">Día 4</a></nav>
+      <p class="muted measure">Haz un día distinto en cada entrenamiento, en orden. Elige el día para ver sus ejercicios. Si no tienes tiempo antes de entrenar, haz todos los días juntos en una sesión, o un solo ejercicio por día siguiendo el orden.</p>
+      <div class="pills day-tabs" role="tablist" aria-label="Días del programa de core"><a class="pill day-tab" role="tab" id="tab-dia-1" href="#dia-1" aria-controls="dia-1" aria-selected="false">Día 1</a><a class="pill day-tab" role="tab" id="tab-dia-2" href="#dia-2" aria-controls="dia-2" aria-selected="false">Día 2</a><a class="pill day-tab" role="tab" id="tab-dia-3" href="#dia-3" aria-controls="dia-3" aria-selected="false">Día 3</a><a class="pill day-tab" role="tab" id="tab-dia-4" href="#dia-4" aria-controls="dia-4" aria-selected="false">Día 4</a></div>
     </div>
-    <div class="core-days">
-    <article class="core-day" id="dia-1">
+    <div class="core-days js-day-panels">
+    <article class="core-day" id="dia-1" role="tabpanel" aria-labelledby="tab-dia-1" tabindex="0">
       <h3 class="core-day__title"><span>Día</span> 1</h3>
       <div class="core-group">
         <h4 class="core-group__title">Anti-movimiento</h4>
@@ -96,7 +96,7 @@
         </ol>
       </div>
     </article>
-<article class="core-day" id="dia-2">
+<article class="core-day" id="dia-2" role="tabpanel" aria-labelledby="tab-dia-2" tabindex="0">
       <h3 class="core-day__title"><span>Día</span> 2</h3>
       <div class="core-group">
         <h4 class="core-group__title">Anti-movimiento</h4>
@@ -128,7 +128,7 @@
         </ol>
       </div>
     </article>
-<article class="core-day" id="dia-3">
+<article class="core-day" id="dia-3" role="tabpanel" aria-labelledby="tab-dia-3" tabindex="0">
       <h3 class="core-day__title"><span>Día</span> 3</h3>
       
       <div class="core-group">
@@ -145,7 +145,7 @@
         </ol>
       </div>
     </article>
-<article class="core-day" id="dia-4">
+<article class="core-day" id="dia-4" role="tabpanel" aria-labelledby="tab-dia-4" tabindex="0">
       <h3 class="core-day__title"><span>Día</span> 4</h3>
       <div class="core-group">
         <h4 class="core-group__title">Anti-movimiento</h4>
