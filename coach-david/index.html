@@ -75,6 +75,79 @@
 <section class="mt-section" id="programas">
 <div class="mt-wrap">
 <div class="section-head"><p class="eyebrow">Programas</p><h2>Trabaja conmigo.</h2></div>
+<div class="card mt-quiz" id="encuentra-tu-programa">
+<p class="eyebrow">¿No sabes por dónde empezar?</p>
+<h3>Encuentra tu programa en 3 preguntas.</h3>
+<form class="mt-quiz__form" onsubmit="return false">
+<fieldset>
+<legend>1. ¿Qué buscas ahora?</legend>
+<div class="mt-opts">
+<label class="mt-opt"><input type="radio" name="q1" value="aprender"><span>Aprender a cuidarme por mi cuenta</span></label>
+<label class="mt-opt"><input type="radio" name="q1" value="plan"><span>Un plan de entreno y alimentación hecho para mí</span></label>
+<label class="mt-opt"><input type="radio" name="q1" value="dolor"><span>Superar un dolor o una lesión, o aprender a moverme bien</span></label>
+<label class="mt-opt"><input type="radio" name="q1" value="vida"><span>Un cambio profundo: estrés, relaciones y propósito, además del cuerpo</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. ¿Cómo prefieres trabajar?</legend>
+<div class="mt-opts">
+<label class="mt-opt"><input type="radio" name="q2" value="linea"><span>En línea</span></label>
+<label class="mt-opt"><input type="radio" name="q2" value="persona"><span>En persona</span></label>
+<label class="mt-opt"><input type="radio" name="q2" value="igual"><span>Me da igual</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. ¿Qué tipo de acompañamiento quieres?</legend>
+<div class="mt-opts">
+<label class="mt-opt"><input type="radio" name="q3" value="grupo"><span>En grupo, a mi ritmo</span></label>
+<label class="mt-opt"><input type="radio" name="q3" value="unoauno"><span>1 a 1, con seguimiento cercano</span></label>
+<label class="mt-opt"><input type="radio" name="q3" value="evaluar"><span>Primero una evaluación para saber qué necesito</span></label>
+</div>
+</fieldset>
+</form>
+<div class="mt-quiz__result" id="quiz-resultado" hidden aria-live="polite">
+<p class="eyebrow">Tu programa</p>
+<h3 id="quiz-nombre"></h3>
+<p class="card__price" id="quiz-precio"></p>
+<p id="quiz-porque"></p>
+<div class="mt-btnrow"><a class="btn mt-btn-wrap" id="quiz-ver" href="#programas">Ver detalles →</a><a class="btn btn--ghost mt-btn-wrap" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1UKzlXLmEFNqoJ-NxpunJlYBMCu1eO3T2VtlCBZzlKUI7OWvhDunjuiw5dbcbE65XmRWdSxzfs" target="_blank" rel="noopener">Agenda una llamada gratuita</a></div>
+</div>
+</div>
+<script>
+(function(){
+  var P={
+    armadura:['Crea tu armadura','Mentoría 1a1 en línea · desde Q833 al mes','Diseñamos juntos tu plan de entrenamiento y alimentación, con check-ins semanales y acompañamiento por mensaje. Funciona aunque todavía no tengas el hábito.','#crea-tu-armadura'],
+    muevete:['Muévete como un héroe','Entrenamiento en persona 1a1 · Q1500 al mes','Entrenamos juntos en persona para que recuperes fuerza, movilidad y confianza, incluso si vienes de una lesión o tienes dolor crónico.','#muevete-como-un-heroe'],
+    viaje:['El viaje del héroe','Programa intensivo 1a1 · desde Q2500 al mes','Además de movimiento y nutrición, trabajamos estrés, comunicación, relaciones y propósito para integrar un estilo de vida completo.','#el-viaje-del-heroe'],
+    nivel:['Del Nivel 0 al 3','Programa grupal en línea · desde Q400 al mes','12 semanas en grupo para aprender los fundamentos de alimentación, movimiento y estrés, y dejar de regresar al nivel 0. Inicia el 22 de enero.','https://sapiensoptimizado.com/nivel-0-al-3/'],
+    consulta:['Consulta de movimiento','Q300 en línea · Q500 en persona · incluye una semana de seguimiento','Una sesión para evaluar cómo te mueves y armar un plan con lo más prioritario. Si después te unes a un programa, su costo se resta.','#consulta']
+  };
+  function pick(a,b,c){
+    if(c==='evaluar') return 'consulta';
+    if(a==='vida') return 'viaje';
+    if(a==='aprender') return c==='grupo' ? 'nivel' : 'armadura';
+    if(a==='dolor') return b==='linea' ? 'armadura' : 'muevete';
+    if(a==='plan') return b==='persona' ? 'muevete' : 'armadura';
+    if(c==='grupo') return 'nivel';
+    return 'armadura';
+  }
+  var f=document.querySelector('.mt-quiz__form');
+  if(!f) return;
+  f.addEventListener('change',function(){
+    var v=function(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:null};
+    var a=v('q1'),b=v('q2'),c=v('q3');
+    if(!a||!b||!c) return;
+    var r=P[pick(a,b,c)];
+    document.getElementById('quiz-nombre').textContent=r[0];
+    document.getElementById('quiz-precio').textContent=r[1];
+    document.getElementById('quiz-porque').textContent=r[2];
+    var ver=document.getElementById('quiz-ver');
+    ver.href=r[3];
+    if(r[3].indexOf('http')===0){ver.target='_blank';ver.rel='noopener'}else{ver.removeAttribute('target');ver.removeAttribute('rel')}
+    document.getElementById('quiz-resultado').hidden=false;
+  });
+})();
+</script>
 <div class="mt-grid2">
 <article class="card">
 <span class="tag">Programa de mentoría 1a1 en línea</span>
