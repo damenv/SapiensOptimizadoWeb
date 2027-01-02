@@ -51,8 +51,8 @@
       var open = box.hidden;
       if (open && !box.querySelector('iframe')) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-video') + '?autoplay=1&rel=0&playsinline=1';
-        f.title = btn.closest('.core-ex').querySelector('.ex__name').textContent.trim();
+        f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-video') + '?autoplay=1&rel=0&playsinline=1' + (+btn.getAttribute('data-start') ? '&start=' + btn.getAttribute('data-start') : '');
+        var nm = btn.closest('.core-ex').querySelector('.ex__name'); f.title = (nm.lastElementChild || nm).textContent.trim();
         f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
         f.setAttribute('allowfullscreen', '');
         box.appendChild(f);
