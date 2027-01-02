@@ -198,3 +198,6 @@ a{color:var(--green);text-decoration:none}
 .glossary p+p{margin-top:6px;color:var(--ink-dim)}
 .day-tab{flex-direction:column;line-height:1.15}
 .day-tab__sub{display:block;font-size:11px;letter-spacing:.08em;opacity:.8}
+.diario{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.diario>div{flex:1 1 320px}
+.link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
