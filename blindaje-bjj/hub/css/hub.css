@@ -186,3 +186,18 @@ a{color:var(--green);text-decoration:none}
 [hidden]{display:none!important}
 .day-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;gap:8px}
 .day-tabs .pill{justify-content:center;padding:10px 8px;white-space:nowrap}
+
+/* Pesas · Rutina de gimnasio */
+.gym-code{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line-accent);color:var(--green);font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.06em}
+.gym-focus{display:block;margin-top:4px;font-family:var(--body,inherit);font-size:15px;font-weight:400;letter-spacing:.14em;color:var(--ink-dim)}
+.int--alta{border-color:var(--line-accent);color:var(--green)}
+.int--media{color:var(--ink)}
+.int--baja{color:var(--ink-dim)}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.glossary>div{padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.glossary p+p{margin-top:6px;color:var(--ink-dim)}
+.day-tab{flex-direction:column;line-height:1.15}
+.day-tab__sub{display:block;font-size:11px;letter-spacing:.08em;opacity:.8}
+.diario{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.diario>div{flex:1 1 320px}
+.link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
